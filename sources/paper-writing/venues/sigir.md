@@ -144,7 +144,7 @@ Organize result prose around observations and explanations, not a cell-by-cell r
 
 ## Memory boundary
 
-This file contains SIGIR evidence only. Patterns observed in the user-provided exemplar remain `single-example` venue hypotheses until corroborated. If the same paper suggests a personal preference, ask the user and store the confirmed result only in the local `paper-writing` profile; do not add it here.
+This file contains SIGIR evidence only. Patterns observed in the user-provided exemplar remain `single-example` venue hypotheses until corroborated. If the same paper suggests a personal preference, ask the user and store the confirmed result only in the local `write-research-paper` profile; do not add it here.
 
 ## Required expansion
 

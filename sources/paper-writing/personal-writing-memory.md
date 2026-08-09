@@ -4,7 +4,7 @@ This document defines the user's durable paper-writing preferences. Keep it sepa
 
 ## Storage
 
-Store confirmed personal preferences in the `paper-writing` profile inside the workspace's canonical `.autoskills/requirements.json`. Do not create a second personal-profile file, copy chat transcripts, or write personal preferences into a venue memory.
+Store confirmed personal preferences in the `write-research-paper` profile inside the workspace's canonical `.autoskills/requirements.json`. Do not create a second personal-profile file, copy chat transcripts, or write personal preferences into a venue memory.
 
 The repository contains only the schema and workflow. A deployed user's actual profile remains local and Git-ignored.
 
@@ -39,7 +39,7 @@ Do not store:
 ## Suggested profile shape
 
 ```yaml
-skill: paper-writing
+skill: write-research-paper
 status: confirmed
 profile_version: 1
 requirements:

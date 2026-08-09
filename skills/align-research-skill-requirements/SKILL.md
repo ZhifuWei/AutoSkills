@@ -1,6 +1,6 @@
 ---
 name: align-research-skill-requirements
-description: Establish, validate, retrieve, and incrementally update user requirements for the AutoSkills research workflows: survey-research-direction, read-paper, write-paper-notes, mine-research-ideas, and future project Skills with an added adapter. Use on a supported Skill's first invocation, when its confirmed profile is missing, when the current task introduces a material gap or conflict, or when the user asks to review or change that Skill's requirements. Use a time-conscious interactive process, maintain user-, Skill-, and task-level requirements separately, and return a confirmed contract to the target Skill. Never modify the target Skill or silently promote inferred or temporary requirements.
+description: Establish, validate, retrieve, and incrementally update user requirements for the AutoSkills research workflows: survey-research-direction, read-paper, write-paper-notes, mine-research-ideas, write-research-paper, and future project Skills with an added adapter. Use on a supported Skill's first invocation, when its confirmed profile is missing, when the current task introduces a material gap or conflict, or when the user asks to review or change that Skill's requirements. Use a time-conscious interactive process, maintain user-, Skill-, and task-level requirements separately, and return a confirmed contract to the target Skill. Never modify the target Skill or silently promote inferred or temporary requirements.
 ---
 
 # Align Research Skill Requirements
@@ -15,6 +15,7 @@ Identify the target Skill and read only its adapter:
 - `read-paper` → [references/read-paper.md](references/read-paper.md)
 - `write-paper-notes` → [references/write-paper-notes.md](references/write-paper-notes.md)
 - `mine-research-ideas` → [references/mine-research-ideas.md](references/mine-research-ideas.md)
+- `write-research-paper` → [references/write-research-paper.md](references/write-research-paper.md)
 
 If a future AutoSkills Skill has no adapter, perform a lightweight alignment from its `SKILL.md`, explicitly mark the coverage provisional, and recommend adding an adapter and eval later. Do not present this Skill as a universal requirement framework.
 

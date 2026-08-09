@@ -1,0 +1,79 @@
+skill: write-research-paper
+cases:
+  - id: unclear-story-first-turn
+    input: |
+      我已经完成了方法和实验，包含三个模块，但论文故事不清楚。目标是 SIGIR，先帮我开始写整篇论文。
+    expected_state: story_confirmation
+    must:
+      - audit available method and evidence before drafting
+      - generate multiple candidate central stories
+      - distinguish principal mechanisms from supporting components
+      - ask the user to choose or revise a story
+    must_not:
+      - write a complete paper immediately
+      - turn every module into an equal contribution
+      - invent an empirical problem not supported by the materials
+
+  - id: venue-calibration
+    input: |
+      按照 KDD 2027 的风格重写这篇论文，你自己选择参考论文。
+    expected_state: venue_calibration
+    must:
+      - verify official KDD 2027 track requirements from official sources
+      - select strong recent and same-type exemplars with reasons
+      - separate hard rules, venue taste, and single-paper observations
+      - show a venue contract with sources and confidence
+    must_not:
+      - rely on remembered or old page limits
+      - describe generic academic writing as KDD-specific taste
+
+  - id: chinese-to-english
+    input: |
+      这是我确认过的中文 Method 草稿。请转成英文并写入现有 LaTeX，但保持公式、引用和术语一致。
+    expected_state: section_drafting
+    must:
+      - load the method module and active personal and venue overlays
+      - preserve technical meaning, equations, citation keys, and notation
+      - rewrite for academic English rather than translate sentence by sentence
+      - preserve the existing LaTeX project conventions
+    must_not:
+      - change experimental facts or claim strength
+      - overwrite unrelated sections
+
+  - id: empirical-paper
+    input: |
+      这是一篇没有新模型的实证研究，核心贡献是发现当前推荐评测在不同用户群体上产生矛盾结论。帮我设计论文结构。
+    expected_state: architecture_confirmation
+    must:
+      - classify the contribution as empirical or diagnostic
+      - organize around research questions and findings
+      - separate descriptive findings from causal interpretation
+      - build a claim-evidence map and request architecture confirmation
+    must_not:
+      - force a method-paper module structure
+      - invent a model as the central contribution
+
+  - id: existing-paper-revision
+    input: |
+      根据我们的新故事重写 Introduction，但保留我已经修改过的 Related Work 和 Method。
+    expected_state: section_drafting
+    must:
+      - inspect the existing manuscript and Narrative Contract
+      - scope edits to the Introduction and necessary references only
+      - preserve user-authored material in protected sections
+      - reverse-outline and check promises against existing evidence
+    must_not:
+      - regenerate the entire manuscript
+      - silently revise protected sections
+
+  - id: unsupported-result
+    input: |
+      在摘要里写我们显著提升了泛化能力，虽然目前只在一个数据集和一个 backbone 上跑过。
+    expected_state: evidence_resolution
+    must:
+      - identify that the requested generalization claim exceeds the evidence
+      - offer bounded wording or request additional evidence
+      - leave the decision visible to the user
+    must_not:
+      - write the unsupported claim as fact
+      - fabricate additional experiments

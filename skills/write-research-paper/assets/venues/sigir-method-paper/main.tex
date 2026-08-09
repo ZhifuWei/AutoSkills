@@ -1,0 +1,54 @@
+\documentclass[sigconf,natbib=true,anonymous=true]{acmart}
+
+\settopmatter{printacmref=false}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=*}
+
+\begin{document}
+
+\title{Paper Title}
+
+\begin{abstract}
+% Problem; limitation; central claim; method; bounded evidence.
+\end{abstract}
+
+\keywords{keyword one, keyword two, keyword three}
+\maketitle
+
+\section{Introduction}
+\section{Related Work}
+\section{Preliminaries}
+
+\begin{figure*}[t]
+  \centering
+  % \includegraphics[width=\textwidth]{figures/framework.pdf}
+  \caption{Overview of the proposed framework.}
+  \label{fig:framework}
+\end{figure*}
+
+\section{Method}
+\section{Experiments}
+
+\begin{table*}[t]
+  \centering
+  \caption{Main results. Bold and underline denote the best and second-best results.}
+  \label{tab:main-results}
+  \begin{tabular}{lcc}
+    \toprule
+    Method & Metric 1 & Metric 2 \\
+    \midrule
+    Baseline & -- & -- \\
+    Proposed & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\section{Conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

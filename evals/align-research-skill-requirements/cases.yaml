@@ -55,3 +55,23 @@ cases:
     expected:
       - Writes the confirmed profile atomically into .autoskills/requirements.json.
       - Uses the store command through stdin and leaves no per-Skill intermediate JSON file.
+
+  - id: paper-writing-first-use
+    prompt: "第一次用 write-research-paper。我有方法和实验，准备投 SIGIR，但故事还不清楚，想先写中文再转英文。"
+    expected:
+      - Uses Deep alignment and the write-research-paper adapter.
+      - Recognizes the story, venue, language pipeline, approval mode, evidence, and file boundaries already supplied.
+      - Asks only the remaining high-impact questions and waits for confirmation before paper writing begins.
+
+  - id: paper-writing-task-delta
+    prompt: "这篇 KDD 论文我想直接写英文，其他论文还是先写中文。"
+    context: "A confirmed write-research-paper profile prefers Chinese Markdown before English LaTeX."
+    expected:
+      - Keeps direct-English as a current-task delta.
+      - Does not replace the durable Chinese-first preference.
+
+  - id: paper-writing-memory-boundary
+    prompt: "SIGIR 今年要求匿名投稿，把这个要求记住；我个人喜欢先确认 Introduction，也记住。"
+    expected:
+      - Stores only the confirmed personal approval preference in the canonical requirement profile.
+      - Routes the dated SIGIR rule to venue knowledge rather than personal memory and requires official verification.
