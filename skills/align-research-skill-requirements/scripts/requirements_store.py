@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import tempfile
 from pathlib import Path
 from typing import Optional
@@ -72,7 +73,10 @@ def get_profile(args: argparse.Namespace) -> None:
 
 def put_profile(args: argparse.Namespace) -> None:
     store_path = Path(args.store).expanduser()
-    profile = json.loads(Path(args.input).expanduser().read_text(encoding="utf-8"))
+    if args.stdin:
+        profile = json.load(sys.stdin)
+    else:
+        profile = json.loads(Path(args.input).expanduser().read_text(encoding="utf-8"))
     validate(profile, None if args.user_defaults else args.skill)
     data = load(store_path)
     existing = data["user_defaults"] if args.user_defaults else data["skills"].get(args.skill)
@@ -105,7 +109,9 @@ def build_parser() -> argparse.ArgumentParser:
     show.set_defaults(function=get_profile)
     put = commands.add_parser("put")
     put.add_argument("--store", required=True)
-    put.add_argument("--input", required=True)
+    source = put.add_mutually_exclusive_group(required=True)
+    source.add_argument("--input", help="Read a profile from a JSON file")
+    source.add_argument("--stdin", action="store_true", help="Read a profile from standard input")
     add_selector(put)
     put.set_defaults(function=put_profile)
     return root

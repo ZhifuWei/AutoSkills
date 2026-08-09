@@ -1,6 +1,6 @@
 cases:
   - id: ai-researcher-initial-read
-    source: "/Users/huanmeng/Research/paper/Agentic Rec/AI-Researcher: Autonomous Scientific Innovation.pdf"
+    source: "${AUTOSKILLS_TEST_PAPER}"
     request: "帮我理解这篇论文。"
     expected_characteristics:
       - "Use 引言、核心方法、主要实验 as the primary structure"

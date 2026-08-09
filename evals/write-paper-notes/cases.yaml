@@ -1,6 +1,6 @@
 cases:
   - id: ai-researcher-after-reading-dialogue
-    paper: "/Users/huanmeng/Research/paper/Agentic Rec/AI-Researcher: Autonomous Scientific Innovation.pdf"
+    paper: "${AUTOSKILLS_TEST_PAPER}"
     inputs:
       - "Initial explanation from read-paper"
       - "Clarification that earlier systems include both single-stage and end-to-end systems"

@@ -81,25 +81,59 @@ AutoSkills/
 
 `prompts/` 保存面向非 Agent 产品功能的可复制提示词。例如 ChatGPT Deep Research 会自行提出研究计划、检索网页并生成带引用报告，因此使用任务说明书式提示词，而不是直接复用 Codex Agent 的 `SKILL.md`。
 
-## 使用方式
+## 安装
 
-将需要的目录放入支持 Agent Skills 的环境，或在 Codex 中直接指定 Skill 路径。安装后可以使用类似提示：
+AutoSkills 按完整套件部署，安装时一次性加入全部 Skills；运行具体任务时，再调用对应的 Skill。Codex 用户可以执行：
+
+```bash
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
+  --repo ZhifuWei/AutoSkills \
+  --path skills/align-research-skill-requirements \
+         skills/survey-research-direction \
+         skills/read-paper \
+         skills/write-paper-notes \
+         skills/mine-research-ideas
+```
+
+安装完成后，请新开一个 Codex 任务，让 Skills 被重新发现。
+
+## 首次使用
+
+首次调用任一科研 Skill 时，应明确要求它先对齐需求、展示需求契约，并等待确认；确认前不执行正式任务。例如：
 
 ```text
-Use $read-paper to help me understand this paper.
+第一次使用 $read-paper。请先和我对齐论文阅读需求，给出简短的需求契约，等我确认后再阅读这篇论文：<PDF 或 URL>
 
-Use $survey-research-direction to help me quickly understand a new research direction and its main research questions.
+第一次使用 $survey-research-direction。请先和我对齐综述目标、范围和输出偏好，等我确认后再调研：<研究方向>
+
+第一次使用 $write-paper-notes。请先和我对齐笔记结构和压缩程度，等我确认后再整理：<论文、阅读总结与问答>
+
+第一次使用 $mine-research-ideas。请先和我对齐 Idea 的方向、贡献标准与资源边界，等我确认后再开始讨论：<论文或方向>
+```
+
+确认后的长期偏好统一保存在工作区的 `.autoskills/requirements.json`。这是唯一的需求数据库；不会为每个 Skill 额外生成中间 JSON，也不会自动修改 Skill 代码。
+
+后续调用会读取已有需求，只对当前任务中缺失、冲突或影响较大的变化进行增量确认：
+
+```text
+Use $read-paper to help me understand this paper: <PDF or URL>.
+
+Use $survey-research-direction to survey <research direction>.
 
 Use $write-paper-notes to turn the paper, reading summary, and our Q&A into a durable note.
 
 Use $mine-research-ideas to explore paper-level research stories with me. Do not design methods before I confirm a story.
-
-Use $align-research-skill-requirements to establish my requirements for read-paper before it proceeds.
 ```
 
-这些 Skill 可以单独使用。调用 `write-paper-notes` 时，如果提供 `read-paper` 的结果和后续问答，它会将澄清后的理解融合到笔记中，而不是输出 Q&A 记录。只有用户认可的研究 Idea 才会进入笔记。
+调用 `write-paper-notes` 时，如果提供 `read-paper` 的结果和后续问答，它会将澄清后的理解融合到笔记中，而不是输出 Q&A 记录。只有用户认可的研究 Idea 才会进入笔记。
 
 ## Evaluation
+
+涉及真实论文的本地用例不绑定开发者机器路径。运行前请设置一个当前环境可访问的 PDF：
+
+```bash
+export AUTOSKILLS_TEST_PAPER="/absolute/path/to/a-test-paper.pdf"
+```
 
 `evals/` 中的用例用于检查 Skill 的关键行为。例如：
 

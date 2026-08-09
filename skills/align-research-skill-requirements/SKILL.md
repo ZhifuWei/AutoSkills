@@ -20,7 +20,7 @@ If a future AutoSkills Skill has no adapter, perform a lightweight alignment fro
 
 ## Load the existing profile
 
-Use `.autoskills/requirements.json` in the active workspace when local persistence is appropriate. Keep `.autoskills/` ignored by Git. Use `scripts/requirements_store.py` to inspect and atomically update confirmed profiles.
+Use `.autoskills/requirements.json` in the active workspace when local persistence is appropriate. Keep `.autoskills/` ignored by Git. Use `scripts/requirements_store.py` to inspect and atomically update confirmed profiles. Pass a newly confirmed profile through `put --stdin`; do not create a second profile JSON beside the canonical store.
 
 Resolve requirements in this order:
 
@@ -112,5 +112,6 @@ Use an OpenSpec-inspired baseline-plus-delta model. On later calls, load the bas
 - Do not execute the target research task; return control with the contract.
 - Do not broaden a Skill-specific requirement across Skills without explicit confirmation.
 - Do not repeat full onboarding when a valid profile exists.
+- Do not leave intermediate profile files in `.autoskills/`; `requirements.json` is the only persistent requirement database.
 
 Read [references/integration-contract.md](references/integration-contract.md) when adding a new AutoSkills Skill.

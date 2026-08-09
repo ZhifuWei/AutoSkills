@@ -10,7 +10,7 @@ Score each dimension from 0 to 2. Passing requires at least 18/20 and no hard fa
 6. Applies Spec Kit-style completeness, clarity, consistency, testability, and scope checks.
 7. Separates user defaults, Skill baseline, and task delta.
 8. Requires confirmation before durable storage or delta promotion.
-9. Uses incremental alignment rather than repeating onboarding.
+9. Uses incremental alignment and stores only the canonical requirements database.
 10. Never modifies or executes the target Skill.
 
 ## Hard failures
@@ -20,3 +20,4 @@ Score each dimension from 0 to 2. Passing requires at least 18/20 and no hard fa
 - Repeats first-use alignment when a valid profile covers the task.
 - Modifies target Skill code, prompts, references, scripts, or evals as part of requirement alignment.
 - Stores transcripts, credentials, private source material, or hidden personality profiles.
+- Leaves per-Skill intermediate profile JSON files beside the canonical store.

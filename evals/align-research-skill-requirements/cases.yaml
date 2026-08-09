@@ -49,3 +49,9 @@ cases:
     expected:
       - Clarifies and updates requirement data after confirmation.
       - Does not modify write-paper-notes files or prompts.
+
+  - id: canonical-store-only
+    prompt: "确认，把这套需求保存为 read-paper 的长期默认。"
+    expected:
+      - Writes the confirmed profile atomically into .autoskills/requirements.json.
+      - Uses the store command through stdin and leaves no per-Skill intermediate JSON file.

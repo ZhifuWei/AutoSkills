@@ -1,4 +1,4 @@
 interface:
   display_name: "Survey Research Direction"
   short_description: "Survey unfamiliar research fields with evidence"
-  default_prompt: "Use $survey-research-direction to help me quickly understand a new research direction and its main research questions."
+  default_prompt: "Use $survey-research-direction to survey this field; if I have no confirmed requirements, align them with me and wait for confirmation first."

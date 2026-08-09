@@ -1,4 +1,4 @@
 interface:
   display_name: "Mine Research Ideas"
   short_description: "Develop big research stories into coherent methods"
-  default_prompt: "Use $mine-research-ideas to explore a paper with me and develop a promising research direction."
+  default_prompt: "Use $mine-research-ideas to explore research directions with me; if I have no confirmed requirements, align them with me and wait for confirmation first."
