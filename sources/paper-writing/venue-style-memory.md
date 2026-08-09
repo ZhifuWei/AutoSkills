@@ -1,17 +1,16 @@
 # Venue Style Memory Design
 
-This document defines the evidence and update model for venue-specific paper-writing memory. It is a design source for the future paper-writing Skill, not a universal writing guide.
+This document defines the evidence and update model for venue-specific paper-writing memory. It is a design source for the future paper-writing Skill, not a universal writing guide. Personal writing preferences are maintained separately according to [personal-writing-memory.md](personal-writing-memory.md).
 
 ## Purpose
 
-Keep four layers separate:
+Keep three venue-knowledge layers separate:
 
 1. official venue constraints;
 2. recurring venue-level writing patterns;
-3. paper-type-specific patterns within a venue;
-4. the user's confirmed writing preferences.
+3. paper-type-specific patterns within a venue.
 
-Do not infer a venue-wide rule from one paper. Store single-paper observations as hypotheses until supported by additional strong exemplars.
+Do not store personal writing preferences in venue memory. Do not infer a venue-wide rule from one paper. Store single-paper observations as hypotheses until supported by additional strong exemplars.
 
 ## Calibration workflow
 
@@ -34,7 +33,6 @@ Do not infer a venue-wide rule from one paper. Store single-paper observations a
    - `official`: directly required by the venue;
    - `venue-supported`: repeated across multiple strong exemplars;
    - `paper-type-supported`: repeated only in a contribution subtype;
-   - `user-style`: explicitly confirmed by the user;
    - `single-example`: observed in one paper and not yet generalized.
 7. Show the resulting style contract to the user before applying it.
 8. Apply the contract while preserving technical meaning and evidence boundaries. Never imitate or reuse source sentences.
@@ -57,7 +55,6 @@ exemplars:
     distinction: best-paper|oral|high-citation|same-type|user-accepted
     contribution_type: method|system|dataset|analysis|theory
 observations: []
-user_confirmed_preferences: []
 open_questions: []
 ```
 
@@ -76,4 +73,4 @@ Before drafting, produce a short contract covering:
 - sentence density, stance, and prohibited habits;
 - which rules are official, venue-supported, user-specific, or provisional.
 
-Venue memory informs writing; it does not override the user's confirmed requirements, the paper's evidence, or the official current-year rules.
+Venue memory informs writing; it does not override personal memory, the paper's evidence, or the official current-year rules. When the two memories conflict, present the conflict and let the user decide for the current paper.

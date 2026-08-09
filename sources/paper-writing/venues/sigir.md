@@ -125,17 +125,9 @@ Organize result prose around observations and explanations, not a cell-by-cell r
 - Do not infer generalization beyond the evaluated datasets, backbones, and settings.
 - Do not let auxiliary diversity or visualization results replace evidence for the central accuracy and mechanism claims.
 
-## User-style observations awaiting confirmation
+## Memory boundary
 
-These are provisional observations from the accepted paper, not durable user preferences yet:
-
-- The user may prefer an early diagnostic figure that makes the problem visible.
-- The user may prefer two clearly named challenges mapped to two principal method blocks.
-- The user may prefer comprehensive empirical coverage across several backbones and several analysis views.
-- The user may prefer concise captions and place detailed interpretation in surrounding prose.
-- The user may prefer tables that expose both overall and tail-group performance rather than only a global metric.
-
-Ask for confirmation before storing these as long-term `paper-writing` preferences.
+This file contains SIGIR evidence only. Patterns observed in the user-provided exemplar remain `single-example` venue hypotheses until corroborated. If the same paper suggests a personal preference, ask the user and store the confirmed result only in the local `paper-writing` profile; do not add it here.
 
 ## Required expansion
 
