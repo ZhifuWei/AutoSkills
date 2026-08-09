@@ -1,6 +1,6 @@
 # Venue Style Memory Design
 
-This document defines the evidence and update model for venue-specific paper-writing memory. It is a design source for the future paper-writing Skill, not a universal writing guide. Personal writing preferences are maintained separately according to [personal-writing-memory.md](personal-writing-memory.md).
+This document defines the evidence and update model for venue-specific paper-writing memory. It is a design source for the future paper-writing Skill, not a universal writing guide. Personal preferences follow [personal-writing-memory.md](personal-writing-memory.md); reusable section craft follows [module-writing-memory.md](module-writing-memory.md).
 
 ## Purpose
 
@@ -10,7 +10,9 @@ Keep three venue-knowledge layers separate:
 2. recurring venue-level writing patterns;
 3. paper-type-specific patterns within a venue.
 
-Do not store personal writing preferences in venue memory. Do not infer a venue-wide rule from one paper. Store single-paper observations as hypotheses until supported by additional strong exemplars.
+Venue memory focuses on submission validity and venue taste: formatting, templates, tracks, page limits, anonymity, required statements, desk-reject risks, reviewer priorities, contribution preferences, and venue-relative presentation tendencies. Do not use it as the general guide for writing every section.
+
+Do not store personal writing preferences or generic module craft in venue memory. Do not infer a venue-wide rule from one paper. Store single-paper observations as hypotheses until supported by additional strong exemplars.
 
 ## Calibration workflow
 
@@ -23,12 +25,10 @@ Do not store personal writing preferences in venue memory. Do not infer a venue-
    - highly cited representative papers;
    - strong papers with the same research and contribution type;
    - user-authored accepted papers when the user wants continuity of voice.
-5. Extract style at five levels:
-   - document architecture and page allocation;
-   - section-level rhetorical moves;
-   - paragraph roles and transitions;
-   - sentence-level density, stance, and terminology;
-   - figures, tables, captions, and their relationship to claims.
+5. Extract venue evidence at three levels:
+   - hard submission and formatting requirements;
+   - recurring reviewer-facing taste and contribution priorities;
+   - venue-specific overlays on module writing, figures, and tables.
 6. Separate observations into:
    - `official`: directly required by the venue;
    - `venue-supported`: repeated across multiple strong exemplars;
@@ -62,15 +62,13 @@ Every observation should state its evidence class and confidence. Refresh offici
 
 ## Application contract
 
-Before drafting, produce a short contract covering:
+Before drafting, produce a short venue contract covering:
 
 - central story and contribution type;
 - section plan and page budget;
-- Introduction rhythm;
-- method explanation granularity;
-- experiment organization;
-- figure and table roles;
-- sentence density, stance, and prohibited habits;
-- which rules are official, venue-supported, user-specific, or provisional.
+- desk-reject-sensitive requirements;
+- venue taste and contribution priorities;
+- venue-specific module overlays;
+- which rules are official, venue-supported, paper-type-supported, or provisional.
 
 Venue memory informs writing; it does not override personal memory, the paper's evidence, or the official current-year rules. When the two memories conflict, present the conflict and let the user decide for the current paper.

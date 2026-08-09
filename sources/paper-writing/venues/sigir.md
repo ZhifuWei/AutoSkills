@@ -11,7 +11,24 @@
 
 This memory paraphrases reusable patterns. It must not reproduce sentences, author information, email addresses, results, or paper-specific technical content from the exemplar.
 
-## Current style contract
+## Scope boundary
+
+This venue memory records SIGIR submission validity and SIGIR-relative taste. General guidance for Introduction, Method, Experiments, and empirical studies lives in the module memories. The observations below are venue overlays from one accepted exemplar, not universal section rules.
+
+## Hard requirements status
+
+The initial exemplar uses the ACM `acmart` `sigconf` family and a double-column conference layout. Do not treat that local project as sufficient proof of the current official requirements. Before every submission, verify the target year and track from official SIGIR sources, including:
+
+- official template and permitted class options;
+- page limits and whether references or appendices count;
+- anonymity and author-information rules;
+- mandatory sections, statements, artifact policies, and accessibility requirements;
+- supplementary-material rules;
+- formatting changes that can cause desk rejection.
+
+No unverified page limit or policy should be stored as `official`.
+
+## Initial taste hypotheses
 
 ### Document architecture
 
@@ -37,7 +54,7 @@ Use this as the default SIGIR method-paper skeleton only when it fits the resear
 - Treat training schedules and grouping strategies as supporting mechanisms unless they carry an independent conceptual contribution.
 - Repeat the same story in compressed form across title, abstract, Introduction, hero figure, ablation, and conclusion.
 
-### Introduction rhythm
+### Introduction overlay
 
 The observed paragraph sequence is:
 
@@ -51,7 +68,7 @@ The observed paragraph sequence is:
 
 Prefer a causal transition between these roles. Do not jump directly from general background to a method inventory.
 
-### Abstract rhythm
+### Abstract overlay
 
 Use a dense single-paragraph progression:
 
@@ -65,7 +82,7 @@ Use a dense single-paragraph progression:
 
 Avoid citations, detailed implementation settings, and unsupported adjectives in the abstract.
 
-### Method exposition
+### Method overlay
 
 - Start with one framework overview and one overview figure.
 - Order subsections by the causal or data flow of the method.
@@ -75,7 +92,7 @@ Avoid citations, detailed implementation settings, and unsupported adjectives in
 - Use lightweight concrete artifacts, such as an input template, when they remove ambiguity about preprocessing.
 - End with training/inference and a comparison or discussion that clarifies the distinction from nearby methods.
 
-### Experimental organization
+### Experiment overlay
 
 The exemplar uses a reviewer-readable evidence ladder:
 
