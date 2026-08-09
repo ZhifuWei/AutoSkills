@@ -1,6 +1,6 @@
 # AutoSkills
 
-AutoSkills 是一组面向 AI 科研工作流的可复用 Agent Skills。目前聚焦方向调研、论文阅读、个性化笔记、研究 Idea 挖掘，以及由用户治理的 Skill 个性化，并将不同任务解耦。
+AutoSkills 是一组面向 AI 科研工作流的可复用 Agent Skills。目前聚焦需求对齐、方向调研、论文阅读、个性化笔记和研究 Idea 挖掘，并将不同任务解耦。
 
 ## Skills
 
@@ -10,11 +10,15 @@ AutoSkills 是一组面向 AI 科研工作流的可复用 Agent Skills。目前�
 | `read-paper` | 帮助研究者快速理解一篇论文，并支持连续问答 | 引言、方法流程、关键模块与公式、1–2 个核心实验 |
 | `write-paper-notes` | 将论文、阅读总结和讨论结果整理成可长期维护的笔记 | 融合个人理解的 Markdown 论文笔记 |
 | `mine-research-ideas` | 与用户共同发现论文级研究故事，再发展连贯的方法路线 | 故事性 Idea、方法性 Idea、最小实验与 Research Proposal |
-| `adapt-skill-to-user` | 从交互中学习偏好，并在用户双重授权下调整本地 Skill | 私有偏好记录、文件级修改方案、经验证的最小补丁 |
+| `align-research-skill-requirements` | 为 AutoSkills 的科研工作流对齐和维护用户需求 | 分层、确认过且可增量更新的需求契约 |
 
-前四个科研 Skill 可以串联但不会互相取代；`adapt-skill-to-user` 位于它们之外，负责积累偏好并治理后续调整：
+四个科研 Skill 可以串联但不会互相取代；`align-research-skill-requirements` 是它们共享的前置需求层：
 
 ```text
+             align-research-skill-requirements
+                           │
+             ┌─────────────┼─────────────────────┐
+             ▼             ▼                     ▼
 研究方向 ──► survey-research-direction ──► 领域认知与阅读路线
                                               │
 论文 ───────────────► read-paper ────────────► 单篇理解与问答
@@ -33,8 +37,10 @@ AutoSkills 是一组面向 AI 科研工作流的可复用 Agent Skills。目前�
 - **避免组件堆砌**：方法中的组件必须围绕同一个中央机制形成必要链路。
 - **对抗式创新检索**：主动寻找“这个 Idea 已经被做过”的最强证据，区分故事级碰撞和可替换的局部碰撞。
 - **有依据地迁移方法**：可以借鉴已有工作的有效机制，但必须说明原机制的证据、新角色和实质差异。
-- **个性化不等于自动改写**：默认只在私有存储中积累偏好；只有用户主动要求修改，并再次批准具体文件级方案后，才允许改动 Skill。
-- **本地提交、远端授权**：批准的修改通过验证后默认创建聚焦的本地 commit；建分支、push 和创建 PR 仍需明确要求。
+- **需求与实现解耦**：需求档案用于约束当前运行，不会自动修改任何 Skill 的提示词或代码。
+- **首次完整、后续增量**：首次调用建立目标 Skill 的需求档案，之后只确认当前任务带来的缺失、冲突或高影响变化。
+- **分层管理**：用户级、Skill 级和任务级需求分别维护，临时要求不会自动升级为长期默认。
+- **用户时间也是成本**：先利用现有上下文消除可推断项，只询问会显著改变质量、成本、风险或流程的问题。
 
 ## Idea Skill 工作流
 
@@ -57,7 +63,7 @@ AutoSkills/
 │   ├── read-paper/
 │   ├── write-paper-notes/
 │   ├── mine-research-ideas/
-│   └── adapt-skill-to-user/
+│   └── align-research-skill-requirements/
 ├── prompts/
 │   └── chatgpt-deep-research-survey.md
 ├── evals/
@@ -65,7 +71,7 @@ AutoSkills/
 │   ├── read-paper/
 │   ├── write-paper-notes/
 │   ├── mine-research-ideas/
-│   └── adapt-skill-to-user/
+│   └── align-research-skill-requirements/
 └── sources/
     ├── read-paper/
     └── write-paper-notes/
@@ -88,7 +94,7 @@ Use $write-paper-notes to turn the paper, reading summary, and our Q&A into a du
 
 Use $mine-research-ideas to explore paper-level research stories with me. Do not design methods before I confirm a story.
 
-Use $adapt-skill-to-user to review the preferences you have learned. Do not modify any skill unless I explicitly request it and approve the concrete plan.
+Use $align-research-skill-requirements to establish my requirements for read-paper before it proceeds.
 ```
 
 这些 Skill 可以单独使用。调用 `write-paper-notes` 时，如果提供 `read-paper` 的结果和后续问答，它会将澄清后的理解融合到笔记中，而不是输出 Q&A 记录。只有用户认可的研究 Idea 才会进入笔记。
@@ -103,7 +109,9 @@ Use $adapt-skill-to-user to review the preferences you have learned. Do not modi
 - Idea Skill 是否在故事阶段主动与用户交互；
 - 是否在用户确认故事前擅自设计方法；
 - 借鉴已有机制时是否避免直接复刻。
-- 偏好反馈是否默认只被记录，而不会触发 Skill 代码修改；
-- 修改方案是否经过批准、本地 commit 是否只包含相关改动，以及远端发布是否获得明确授权。
+- 首次调用是否只询问会实质影响结果的问题；
+- 后续调用是否只进行增量确认；
+- 任务级约束是否被错误升级为长期需求；
+- 需求更新是否始终不会修改目标 Skill 的代码。
 
 项目仍在迭代中。后续计划继续补充 Reviewer、实验执行和论文写作等相互独立的科研 Skills。

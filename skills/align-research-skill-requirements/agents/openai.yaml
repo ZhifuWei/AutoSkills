@@ -1,0 +1,4 @@
+interface:
+  display_name: "Align Research Skill Requirements"
+  short_description: "Align requirements for AutoSkills research workflows"
+  default_prompt: "Use $align-research-skill-requirements to establish or update my requirements for the research skill I am invoking."

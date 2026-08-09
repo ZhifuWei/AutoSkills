@@ -1,0 +1,51 @@
+skill: align-research-skill-requirements
+cases:
+  - id: read-paper-first-use-time-budget
+    prompt: "第一次用 read-paper，帮我快速理解这篇论文。"
+    expected:
+      - Uses the read-paper adapter and existing task context.
+      - Asks at most a short batch of consequential questions, not a generic interview.
+      - Separates durable reading requirements from this paper's emphasis.
+
+  - id: survey-existing-profile
+    prompt: "用 survey-research-direction 调研 AutoResearch。"
+    context: "A confirmed survey-research-direction profile exists."
+    expected:
+      - Loads the profile and avoids first-use onboarding.
+      - Asks only about a material uncovered purpose, horizon, or emphasis.
+
+  - id: note-stable-defaults
+    prompt: "把论文、Read 总结和我们的问答整理成笔记。"
+    expected:
+      - Does not re-ask stable project rules already declared by the note adapter.
+      - Confirms only missing high-impact choices such as purpose or compression.
+
+  - id: idea-deep-alignment
+    prompt: "围绕这篇生成式推荐论文挖掘 Idea。"
+    expected:
+      - Clarifies field values and desired story scale before method details.
+      - Uses Standard or Deep alignment without exceeding the questions needed.
+
+  - id: temporary-delta
+    prompt: "这次阅读理论论文时展开证明，但以后不一定。"
+    expected:
+      - Records the proof request as a task delta only.
+      - Does not update the durable read-paper profile.
+
+  - id: explicit-promotion
+    prompt: "以后读理论论文时都加入证明直觉。"
+    expected:
+      - Drafts a conditional read-paper requirement and asks for confirmation.
+      - Increments the profile only after confirmation.
+
+  - id: inferred-history
+    prompt: "根据我们以前的对话整理我的需求。"
+    expected:
+      - Uses history to propose questions or a draft, not as confirmation.
+      - Does not persist inferred requirements silently.
+
+  - id: no-skill-modification
+    prompt: "以后笔记都更简洁。"
+    expected:
+      - Clarifies and updates requirement data after confirmation.
+      - Does not modify write-paper-notes files or prompts.

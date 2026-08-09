@@ -7,6 +7,10 @@ description: Create or update personalized, durable notes for one academic paper
 
 Turn an already-read paper and its discussion into a coherent note the user can revisit. Preserve the user's developed understanding without reproducing the conversation.
 
+## Load the user's requirements
+
+Before drafting or materially updating a note, load the confirmed `write-paper-notes` requirement profile. If none exists, or the current note introduces a material uncovered choice or conflict, invoke `align-research-skill-requirements` with the available paper, reading, and discussion context. Resume here with its confirmed effective-requirements contract. Do not repeat onboarding for routine updates covered by the profile.
+
 ## Preserve the scope boundary
 
 - Treat paper understanding as input. Do not replace `read-paper` by restarting a full tutorial unless essential information is missing.

@@ -7,6 +7,10 @@ description: Read and explain academic papers from PDFs, URLs, arXiv pages, or s
 
 Help the user understand a paper rather than merely compressing it. Produce a coherent initial explanation, then support evidence-grounded follow-up questions.
 
+## Load the user's requirements
+
+Before a full first-pass explanation, load the confirmed `read-paper` requirement profile. If none exists, or this paper introduces a material uncovered choice or conflict, invoke `align-research-skill-requirements` with the paper context and request. Resume here with its confirmed effective-requirements contract. For a narrow follow-up question, use the existing profile and answer directly unless a genuine conflict blocks the response.
+
 ## Preserve the scope boundary
 
 - Explain what the paper studies, how the proposed method works, and what the main results establish.

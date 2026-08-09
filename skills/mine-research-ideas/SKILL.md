@@ -7,6 +7,10 @@ description: Collaboratively develop research ideas from academic papers, readin
 
 Develop ideas with the user, not in front of the user. First agree on a paper-level research story; only then design a coherent method around it.
 
+## Load the user's requirements
+
+Before beginning a new idea-mining session, load the confirmed `mine-research-ideas` requirement profile. If none exists, or the current domain introduces a material uncovered value, ambition, resource, or interaction choice, invoke `align-research-skill-requirements` with the seed material and request. Resume here with its confirmed effective-requirements contract. Requirement alignment does not replace the story-confirmation gate below.
+
 ## Preserve the scope boundary
 
 - Treat papers, reading summaries, Q&A, and user observations as starting evidence, not as a list of modules to modify.

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Adapt Skill to User"
-  short_description: "Learn user preferences and stage governed skill updates"
-  default_prompt: "Use $adapt-skill-to-user to review my preferences and propose a safe update to a local skill."

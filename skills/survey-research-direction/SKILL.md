@@ -7,6 +7,10 @@ description: Survey an unfamiliar academic research direction and build a cohere
 
 Help the user acquire a working mental model of a new field. Explain the field itself; use papers as evidence rather than as the narrative structure.
 
+## Load the user's requirements
+
+Before substantive work, load the confirmed `survey-research-direction` requirement profile. If none exists, or this survey introduces a material uncovered choice or conflict, invoke `align-research-skill-requirements` with the current topic and request. Resume here with its confirmed effective-requirements contract. Do not repeat alignment when the profile and request already determine the work.
+
 ## Preserve the scope boundary
 
 - Build a rapid, research-oriented survey, not a publication-ready systematic review.
