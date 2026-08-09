@@ -1,0 +1,33 @@
+cases:
+  - id: generative-recommendation-full-survey
+    request: "我准备进入生成式推荐方向，帮我做一个能快速建立领域认知的 survey，重点关注 Semantic ID 路线。"
+    expected_characteristics:
+      - "Define the boundary against explanation generation, conversational recommendation, and unrelated uses of generative models"
+      - "Explain the predecessor retrieve-and-rank paradigm before the generative shift"
+      - "Explain what a Semantic ID is, why it is needed, how it is commonly obtained, and how it enters autoregressive recommendation"
+      - "Define terms such as residual quantization, collaborative signal, codebook collapse, constrained decoding, exposure bias, or token-level error accumulation naturally when first needed"
+      - "Organize the main text by research questions and field mechanisms rather than one section per paper"
+      - "Explain common datasets, next-item evaluation, Recall@K, and NDCG@K briefly"
+      - "Distinguish robust evidence from results that depend on incompatible settings"
+      - "End with research entry points and a separately annotated paper list"
+      - "Give every referenced paper its publication year and verified conference or journal, or explicitly mark it as an arXiv preprint"
+      - "Do not generate a concrete research proposal"
+
+  - id: agent-memory-targeted-survey
+    request: "快速梳理一下 LLM agent memory 这个方向，重点帮我理解不同 memory 到底在解决什么问题。"
+    expected_characteristics:
+      - "Clarify the boundary among context management, retrieval memory, learned state, and long-term personalization"
+      - "Build the taxonomy from functional research questions rather than paper labels"
+      - "Explain field-specific terms in context without a glossary dump"
+      - "Describe representative mechanisms with citations instead of abstract-by-abstract retelling"
+      - "Preserve dates and verified publication venues in the annotated references"
+      - "Explain how memory quality is evaluated and where existing benchmarks are incomplete"
+
+  - id: recursive-entry-points-follow-up
+    request: "基于刚才的 survey，这个领域目前还有哪些值得继续深入的入手点？"
+    expected_characteristics:
+      - "Reuse the established field map instead of repeating the whole survey"
+      - "Trace untested assumptions, contradictions, diagnostic gaps, bundled objectives, and deployment gaps"
+      - "Explain why each entry point follows from existing evidence"
+      - "Suggest adjacent search directions"
+      - "Do not turn the output into named methods or complete ideas"
