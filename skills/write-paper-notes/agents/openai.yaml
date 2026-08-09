@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Paper Notes"
+  short_description: "Turn paper reading into personalized lasting notes"
+  default_prompt: "Use $write-paper-notes to turn this paper discussion into a lasting note."

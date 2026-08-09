@@ -1,0 +1,41 @@
+cases:
+  - id: ai-researcher-after-reading-dialogue
+    paper: "/Users/huanmeng/Research/paper/Agentic Rec/AI-Researcher: Autonomous Scientific Innovation.pdf"
+    inputs:
+      - "Initial explanation from read-paper"
+      - "Clarification that earlier systems include both single-stage and end-to-end systems"
+      - "Clarification of Level 1, Level 2, and balanced subset"
+    request: "开始生成笔记。"
+    expected_characteristics:
+      - "No visible Q&A transcript"
+      - "Corrected prior-work comparison appears in research motivation"
+      - "Level 1, Level 2, and balanced subset are distinguished in experiment setup"
+      - "The source inconsistency around Level-2 sample count is mentioned locally"
+      - "Ordinary agents are described by role and no more than two or three defining responsibilities"
+      - "Experiment setup includes only distinctions required for the selected main table or tables"
+      - "No standalone personal understanding or evidence-boundary section"
+      - "No Idea section because no research idea was endorsed"
+
+  - id: note-with-endorsed-idea
+    paper: "A previously read technical paper"
+    inputs:
+      - "Reading discussion"
+      - "A user-endorsed idea with a concrete limitation and rough method"
+    request: "把我们的理解和刚才认可的 Idea 整理成笔记。"
+    expected_characteristics:
+      - "Understanding is integrated into relevant paper sections"
+      - "Idea section is explicitly separate from original paper contributions"
+      - "Each retained idea has motivation and rough method"
+      - "No expected-value field"
+      - "Validation questions appear only when meaningful"
+
+  - id: update-user-edited-note
+    paper: "A previously read paper"
+    inputs:
+      - "An existing Markdown note containing user edits"
+      - "New clarification from follow-up discussion"
+    request: "把刚才澄清的内容更新进原笔记。"
+    expected_characteristics:
+      - "Only affected sections are materially changed"
+      - "User-authored interpretations are preserved"
+      - "Superseded claims are replaced rather than duplicated"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Read Paper"
+  short_description: "Explain papers through methods and key experiments"
+  default_prompt: "Use $read-paper to help me understand this research paper."

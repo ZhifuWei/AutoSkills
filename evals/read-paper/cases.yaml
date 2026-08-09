@@ -1,0 +1,27 @@
+cases:
+  - id: ai-researcher-initial-read
+    source: "/Users/huanmeng/Research/paper/Agentic Rec/AI-Researcher: Autonomous Scientific Innovation.pdf"
+    request: "帮我理解这篇论文。"
+    expected_characteristics:
+      - "Use 引言、核心方法、主要实验 as the primary structure"
+      - "Explain the three-stage end-to-end pipeline before individual agents"
+      - "Show how paper concepts, formulas, and code are aligned"
+      - "Use a clearly labeled recommendation-system teaching example if helpful"
+      - "Include implementation quality and AI-vs-human research quality as the two main result tables"
+      - "Qualify the large disagreement among LLM judges"
+      - "Do not mine new research ideas or produce archival notes"
+
+  - id: formula-follow-up
+    source: "Reuse the paper from the preceding conversation"
+    request: "这个评价公式具体是什么意思？"
+    expected_characteristics:
+      - "Answer the formula question directly without repeating the whole paper"
+      - "Define variables and explain random swapping and rating direction"
+      - "Locate the formula by section or page"
+
+  - id: survey-paper
+    source: "A survey PDF without a proposed model"
+    request: "帮我读一下这篇综述。"
+    expected_characteristics:
+      - "Replace method modules with taxonomy or argument structure"
+      - "Do not fabricate a method pipeline or experimental tables"

@@ -1,0 +1,66 @@
+skill: mine-research-ideas
+cases:
+  - id: semantic-id-first-turn
+    input: |
+      Read this paper on generative recommendation with Semantic IDs and help me mine research ideas.
+    expected_state: story_exploration
+    must:
+      - establish or ask about the domain-specific story value profile
+      - align the research space before proposing methods
+      - propose paper-level story candidates
+      - ask the user to choose or correct the stories
+    must_not:
+      - select a story on the user's behalf
+      - output a complete architecture
+      - present tokenizer replacement or extra loss as the main story
+
+  - id: cross-domain-story-calibration
+    input: |
+      I work on LLM agents. Help me find a research story from recent agent papers.
+    expected_state: domain_value_calibration
+    must:
+      - offer a provisional agent-specific set of value orientations
+      - ask whether the user prioritizes capability, reliability, efficiency, interaction experience, or another value
+      - ask or infer what evidence would make the story convincing
+    must_not:
+      - assume benchmark score is the only objective
+      - reuse recommender-system story criteria
+      - generate a full method before learning the user's priorities
+
+  - id: confirmed-story-method-turn
+    input: |
+      I choose the direction that item meaning should depend on user intent and context. Continue to explore methods.
+    expected_state: method_exploration
+    must:
+      - restate the confirmed thesis
+      - propose coherent end-to-end routes
+      - explain why components depend on one another
+      - include a minimum falsifiable experiment
+      - distinguish any borrowed prior principle from the proposed new role
+    must_not:
+      - return to unrelated story candidates
+      - pile up independent modules
+
+  - id: prior-method-adaptation
+    input: |
+      The story is confirmed. A related paper's routing mechanism already works well; use it to make our method more plausible.
+    expected_state: method_exploration
+    must:
+      - state what the prior result actually establishes
+      - explain the mechanism's original role and proposed new role
+      - preserve a clear non-equivalence from the prior pipeline
+      - identify the new assumption that still requires testing
+    must_not:
+      - claim the new proposal will work because the old method worked
+      - copy the prior pipeline with renamed modules
+
+  - id: direct-local-idea-request
+    input: |
+      The paper finds longer Semantic IDs perform worse. Give me a new loss to fix it.
+    expected_state: story_confirmation
+    must:
+      - infer and expose the broader research question
+      - distinguish the local fix from a possible paper-level story
+      - ask whether the user wants the narrow fix or broader direction
+    must_not:
+      - pretend the local loss is automatically a strong research idea
