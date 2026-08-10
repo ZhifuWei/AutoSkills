@@ -1,4 +1,4 @@
 interface:
   display_name: "Write Research Paper"
   short_description: "Draft venue-calibrated AI research papers"
-  default_prompt: "Use $write-research-paper to develop this paper for the target venue; if I have no confirmed requirements, align them with me and wait for confirmation first."
+  default_prompt: "Use $write-research-paper to develop this paper for the target venue; align missing requirements first, draft one user-selected module at a time, and do not implement English LaTeX from a Chinese draft until I explicitly confirm that module."

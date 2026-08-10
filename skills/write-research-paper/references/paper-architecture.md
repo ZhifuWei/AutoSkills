@@ -2,7 +2,7 @@
 
 ## Classify the contribution
 
-Identify whether the paper is primarily a method, empirical/diagnostic, system, dataset/benchmark, theory, resource, or mixed contribution. Choose sections to fit the contribution instead of forcing a fixed IMRAD template.
+Identify the manuscript form and contribution mix without inferring the whole paper type from one module. Ask whether empirical diagnosis is needed; do not insert it merely because the Introduction contains a limitation. If selected, assign it a precise role such as substantiating the limitation or motivating the Method. Adapt the sections to the confirmed requirements and exemplars.
 
 ## Build the architecture
 
@@ -43,4 +43,4 @@ disposable Introduction framing
 → Title
 ```
 
-Adapt the order when an empirical finding or system artifact is the main contribution. Confirm the architecture and page budget before producing a whole-paper draft.
+When empirical diagnosis supports a method paper, place its compact evidence inside the Introduction or in a dedicated module before the Method, and keep method validation in Experiments. Adapt the order when confirmed requirements or exemplars assign it another role. Confirm the architecture and page budget before producing a whole-paper draft.

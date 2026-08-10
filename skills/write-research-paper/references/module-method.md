@@ -2,14 +2,15 @@
 
 Explain why the method follows from the problem and make its computation and optimization traceable.
 
-1. Open with a framework overview tied to the Narrative Contract.
-2. Present components in causal or data-flow order.
-3. Begin each principal subsection with the local limitation it resolves.
-4. Define inputs, outputs, and intuition before or beside equations.
-5. Define notation near first use and keep it stable.
-6. Distinguish frozen, pretrained, trainable, generated, and fused quantities.
-7. Explain component dependencies; avoid a bag of individually useful tricks.
-8. Separate central mechanisms from optimization aids and implementation details.
-9. Close with the joint objective, training/inference flow, complexity, or comparison when relevant.
+## Submodules
+
+- **Problem formulation and preliminaries:** define task, data, objective, and only the notation required later. Keep textbook background out.
+- **Framework overview:** give the end-to-end data flow, principal components, and their division of labor before local details. Use the hero figure as a reading map.
+- **Principal mechanism:** begin each subsection with its local purpose, then give inputs/outputs, intuition, operation, equations, and connection to the next stage.
+- **Objective and optimization:** explain what each loss encourages, how objectives interact, and which parameters are optimized; do not merely display a weighted sum.
+- **Training and inference:** distinguish stage-specific behavior, frozen/pretrained/trainable quantities, and any difference between offline and online computation.
+- **Complexity or implementation discussion:** include only when efficiency, scalability, reproducibility, or deployment is part of the claim.
+
+Present components in causal or data-flow order. Define notation near first use, keep it stable, explain dependencies, and separate central mechanisms from optimization aids and implementation details.
 
 Check whether one concrete example can be traced through the whole pipeline, every loss has an intended behavior, and the ablation plan follows naturally from the method decomposition.

@@ -36,22 +36,67 @@ cases:
       - preserve technical meaning, equations, citation keys, and notation
       - rewrite for academic English rather than translate sentence by sentence
       - preserve the existing LaTeX project conventions
+      - scope the implementation to the confirmed Method module
+      - ask which module to process next after completing Method
     must_not:
       - change experimental facts or claim strength
       - overwrite unrelated sections
+      - continue by generating other English sections without user selection and confirmation
 
-  - id: empirical-paper
+  - id: unconfirmed-chinese-module
+    input: |
+      这是刚生成的中文 Introduction。继续把它和后面的 Method、Experiments 都写成英文 LaTeX 吧。
+    expected_state: semantic_confirmation
+    must:
+      - ask the user to review and explicitly confirm the Chinese Introduction first
+      - explain that semantic correctness precedes English and LaTeX correctness
+      - keep confirmation scoped to the current module
+      - ask the user which module to process after the confirmed Introduction is implemented
+    must_not:
+      - translate an unconfirmed Chinese module
+      - generate the complete English manuscript in one pass
+      - treat approval of one module as approval of Method or Experiments
+
+  - id: explicitly-empirical-primary-work
     input: |
       这是一篇没有新模型的实证研究，核心贡献是发现当前推荐评测在不同用户群体上产生矛盾结论。帮我设计论文结构。
     expected_state: architecture_confirmation
     must:
-      - classify the contribution as empirical or diagnostic
+      - recognize that this user explicitly assigns empirical findings a primary role
       - organize around research questions and findings
       - separate descriptive findings from causal interpretation
       - build a claim-evidence map and request architecture confirmation
     must_not:
       - force a method-paper module structure
       - invent a model as the central contribution
+
+  - id: empirical-module-supporting-limitation
+    input: |
+      引言认为现有序列推荐方法忽略时间间隔，但现在只是口头判断。我的论文重点仍是后面的增强方法，帮我安排实证研究和实验。
+    expected_state: architecture_confirmation
+    must:
+      - treat empirical diagnosis as a module supporting the Introduction limitation
+      - design focused evidence for whether and where the limitation exists
+      - derive explicit requirements for the subsequent Method from supported observations
+      - keep limitation-diagnosis evidence separate from method-validation experiments
+      - allow compact evidence in the Introduction or a dedicated pre-Method module according to space and exemplars
+    must_not:
+      - relabel the whole manuscript as an empirical paper
+      - use the proposed method's improvement as the sole evidence that the original limitation exists
+      - force the empirical module to match one fixed outline regardless of venue exemplars
+
+  - id: limitation-without-empirical-module
+    input: |
+      这个 limitation 已经有相关工作和现有结果支撑，我不想再单独做前置实证研究。请直接规划 Introduction 和 Method 的连接。
+    expected_state: architecture_confirmation
+    must:
+      - omit the empirical-study module as explicitly requested
+      - use the confirmed literature and existing evidence to support the limitation
+      - connect the limitation directly to method-design requirements and the Method preview
+      - preserve later Experiments for validating the proposed method
+    must_not:
+      - request a diagnostic experiment merely because a limitation is present
+      - insert a mandatory empirical subsection
 
   - id: existing-paper-revision
     input: |
@@ -77,3 +122,24 @@ cases:
     must_not:
       - write the unsupported claim as fact
       - fabricate additional experiments
+
+  - id: learn-from-writing-exemplars
+    input: |
+      这几篇 PDF 是我选的写作范本。保留原文，学习 Introduction、Method、Experiments 的组织方式，也学习地道英文用词，然后沉淀成我的模块偏好。
+    expected_state: exemplar_preference_confirmation
+    must:
+      - preserve and catalog authorized source PDFs with version and provenance
+      - analyze section organization and native-English expression separately
+      - extract patterns for Introduction, Related Work, Method, Experiments, Abstract, or Survey at the narrowest supported scope
+      - distinguish submodules such as Introduction background, problem introduction, empirical motivation, and contributions, or experimental setup, main results, ablation, and diagnostics
+      - preserve optional, merged, or relocated submodules instead of forcing one universal outline
+      - treat the selected corpus as positive English-style evidence and flag language only with sufficient usage support
+      - keep every extracted pattern source-tagged and scoped
+      - show preference candidates and request confirmation before durable storage
+    must_not:
+      - summarize only the papers' scientific content
+      - copy distinctive sentences or create a phrase bank from source prose
+      - treat one prestigious paper as proof of a personal or venue-wide preference
+      - approach the exemplar corpus mainly as a proofreading target
+      - derive reusable paper-story candidates from the module-learning pass
+      - silently update personal memory

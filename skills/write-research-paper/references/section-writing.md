@@ -6,7 +6,7 @@ Write the title last. Make it identify the research object and central contribut
 
 ## Related Work
 
-Organize by approaches, assumptions, or unresolved dimensions rather than one paragraph per paper. Compare the closest work on the exact axis that motivates the paper. Do not manufacture a gap by omitting relevant work, and verify every citation.
+Select submodules by topic family, not by paper chronology. Within each family, use shared task or mechanism → representative approaches → meaningful differences → unresolved boundary. End the closest family with a precise comparison to the current work, but do not repeat the complete Introduction gap or turn the section into a second contribution list. Add a taxonomy or comparison table only when it exposes assumptions or coverage that prose cannot show compactly. Verify every citation.
 
 ## Preliminaries and problem formulation
 

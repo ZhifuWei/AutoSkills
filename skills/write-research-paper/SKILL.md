@@ -98,6 +98,14 @@ official current venue requirements
 
 Official constraints control validity, not personal voice. When personal preference and venue taste conflict without a hard rule, explain the tradeoff and ask the user. Never silently rewrite either durable memory during task-time merging.
 
+## Learn from user-selected writing exemplars
+
+Read [references/exemplar-learning.md](references/exemplar-learning.md) when the user supplies papers as writing references, asks the Skill to learn a writing style, or wants exemplar-derived preferences to persist. Preserve authorized source PDFs under `writing-reference/`, grouped by paper type or intended learning role, and maintain provenance in `writing-reference/catalog.md`.
+
+Analyze module organization and native English expression, not paper-story discovery. Extract how Introduction, Related Work, Method, Experiments, Abstract, survey, and other sections order their content; record paragraph roles, transition logic, information flow, technical verb and collocation choices, comparison framing, claim strength, hedging, sentence rhythm, figure/table integration, and terminology discipline. Leave story generation to `story-development.md`. Abstract patterns rather than copying sentences or distinctive phrases. Treat a user-selected high-quality corpus as positive stylistic evidence: learn its recurring lexical choices and sentence logic rather than approaching it as a proofreading target. Flag an expression as risky only when reliable usage evidence supports that judgment, and keep that judgment separate from the corpus's overall value.
+
+Classify every extracted pattern as a `personal-preference candidate`, `module candidate`, `venue candidate`, `paper-type candidate`, or `single-example observation`. Keep the source, section, year, version, and confidence. Show consequential preference candidates to the user before persisting them. Update personal memory only after explicit confirmation; update bundled module knowledge only during an explicit Skill-development task. Retain the original PDF so later agents can audit or reinterpret every extracted pattern.
+
 ## Design the manuscript architecture
 
 Read [references/paper-architecture.md](references/paper-architecture.md) for a whole paper or structural rewrite. Produce:
@@ -119,16 +127,28 @@ Before drafting or materially revising a section, load only its relevant referen
 - Introduction or story-facing rewrite → [references/module-introduction.md](references/module-introduction.md)
 - Method or problem formulation → [references/module-method.md](references/module-method.md)
 - Experiments validating a method → [references/module-experiments.md](references/module-experiments.md)
-- Empirical or diagnostic study as a contribution → [references/module-empirical-study.md](references/module-empirical-study.md)
+- Empirical diagnosis supporting an Introduction limitation, or another explicitly confirmed empirical role → [references/module-empirical-study.md](references/module-empirical-study.md)
 - Abstract, Related Work, conclusion, figures, tables, or cross-section prose → [references/section-writing.md](references/section-writing.md)
 
-Create a compact section contract before prose: section purpose, required claims, evidence anchors, paragraph roles, length budget, and transition to adjacent sections. Draft full paragraphs, then reverse-outline them. Revise structure when the extracted paragraph roles do not reproduce the intended argument.
+Create a compact section contract before prose: section purpose, selected submodules, required claims, evidence anchors, paragraph roles, length budget, and transition to adjacent sections. Treat submodules as composable choices rather than a fixed template. Draft full paragraphs, then reverse-outline them. Revise structure when the extracted paragraph roles do not reproduce the intended argument.
 
 ## Support Chinese and English stages
 
 Default to Chinese Markdown for reasoning-intensive drafting when this matches the confirmed profile. Keep Chinese drafts separate from the venue LaTeX project, for example under `draft_zh/`. Use them to let the user modify story, logic, and technical explanation.
 
-Translate confirmed Chinese content into English by preserving technical meaning while rewriting for the active module and venue contract. Do not translate sentence by sentence mechanically. Keep equations, symbols, citation keys, figure/table references, numbers, terminology, and claim strength synchronized. Mark the English section stale when later Chinese edits materially change its meaning.
+Treat semantic confirmation as a hard gate before English LaTeX implementation. After drafting or revising a Chinese module, stop and ask the user whether its meaning, logic, claims, and technical explanation are correct. Do not translate it or edit the corresponding English LaTeX until the user explicitly confirms that module and asks to proceed.
+
+Make approval module-scoped. Ask which part the user wants to process next, such as Introduction, Method, Experiments, or another named section. Translate and implement only the confirmed, user-selected module. Do not generate or replace the full English manuscript in one pass, even when all research materials are available. Repeat the following loop section by section:
+
+```text
+Chinese module draft
+→ user semantic review and explicit confirmation
+→ English academic rewrite for that module
+→ LaTeX implementation and syntax validation
+→ user chooses the next module
+```
+
+Translate confirmed Chinese content by preserving technical meaning while rewriting for the active module and venue contract. Do not translate sentence by sentence mechanically. Keep equations, symbols, citation keys, figure/table references, numbers, terminology, and claim strength synchronized. Mark the English section stale when later Chinese edits materially change its meaning and require renewed confirmation before updating its LaTeX counterpart.
 
 ## Edit existing manuscripts safely
 

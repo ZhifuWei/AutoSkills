@@ -2,13 +2,15 @@
 
 ## Keep three stores separate
 
+User-selected exemplar PDFs are an evidence corpus, not a fourth memory store. Preserve them under `writing-reference/` with a catalog. Distill source-tagged candidates from them, then route confirmed personal preferences, reusable module craft, and venue-supported observations to their existing stores without collapsing provenance.
+
 ### Personal memory
 
 Store only explicitly confirmed durable preferences in the `write-research-paper` profile inside `.autoskills/requirements.json`. Store compact decisions, not drafts or conversations.
 
 ### Module memory
 
-Use bundled module references as cross-user writing knowledge. New patterns learned from papers remain source-tagged candidates. Do not modify bundled references during ordinary paper writing; changing Skill knowledge requires an explicit development request.
+Use bundled module references as adaptable cross-user defaults, not immutable universal templates. Organize patterns hierarchically as `module → submodule → pattern`, such as `Introduction → problem introduction`, `Introduction → contributions`, or `Experiments → ablation`. For each pattern, retain its purpose, suitable conditions, ordering or transition logic, source, scope, and confidence. Also record whether the source omitted, merged, expanded, or relocated the submodule so optional structures do not become mandatory templates. Confirmed personal preferences and current venue exemplars may select, reorder, expand, or suppress these defaults for the active task without overwriting cross-user knowledge. New patterns learned from papers remain source-tagged candidates. Do not modify bundled references during ordinary paper writing; changing Skill knowledge requires an explicit development request.
 
 ### Venue memory
 
